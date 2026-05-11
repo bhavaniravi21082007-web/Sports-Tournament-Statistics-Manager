@@ -1,0 +1,45 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Player {
+public:
+    string name;
+    int matches;
+    int score;
+
+    void getData() {
+        cout << "Enter Player Name: ";
+        cin >> name;
+        cout << "Matches Played: ";
+        cin >> matches;
+        cout << "Total Score: ";
+        cin >> score;
+    }
+
+    void display() {
+        cout << "\nPlayer Name : " << name;
+        cout << "\nMatches Played : " << matches;
+        cout << "\nTotal Score : " << score << endl;
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter number of players: ";
+    cin >> n;
+
+    Player p[n];
+
+    for(int i = 0; i < n; i++) {
+        cout << "\nEnter details for Player " << i + 1 << endl;
+        p[i].getData();
+    }
+
+    cout << "\n--- Tournament Statistics ---";
+    for(int i = 0; i < n; i++) {
+        p[i].display();
+    }
+
+    return 0;
+}
